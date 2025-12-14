@@ -1,13 +1,14 @@
-# MP3 Music Downloader
+# STARTCOPE REAL NEWS
 
 ## Overview
-A simple web application that allows users to download YouTube audio as MP3 files. Users can paste a YouTube URL and the app will fetch the audio information and provide a download link.
+A news website that displays real-time news articles using the NewsData.io API. Users can search for news on any topic.
 
 ## Features
-- Paste YouTube URL to search for audio
-- Display song information (title, cover image, duration, quality)
-- One-click MP3 download
-- Responsive, modern UI design
+- Real-time news from NewsData.io API
+- Search functionality for any news topic
+- News cards with images, titles, descriptions, categories
+- Breaking news ticker
+- Responsive, professional design
 
 ## Technology Stack
 - Python 3.11
@@ -18,19 +19,21 @@ A simple web application that allows users to download YouTube audio as MP3 file
 ## Project Structure
 ```
 /
-├── app.py              # Flask application
+├── news_app.py             # Flask news application
+├── news_templates/
+│   └── news.html           # News website template
+├── news_static/            # Static assets folder
+├── app.py                  # MP3 downloader (separate app)
 ├── templates/
-│   └── index.html      # Main UI template
-├── static/             # Static assets folder
-└── replit.md           # This file
+│   └── index.html          # MP3 downloader template
+└── replit.md               # This file
 ```
 
-## API Used
-- External API: `https://norch-project.gleeze.com/api/ytmp3`
-- Converts YouTube videos to MP3 format
+## Environment Variables
+- `NEWSDATA_API_KEY` - API key for NewsData.io
 
 ## Running the App
 The app runs on port 5000 and can be started with:
 ```bash
-python app.py
+python news_app.py
 ```
