@@ -5,7 +5,8 @@ import urllib.parse
 app = Flask(__name__)
 app.secret_key = 'mp3-downloader-secret'
 
-API_BASE_URL = "https://norch-project.gleeze.com/api/ytmp3"
+API_BASE_URL = "https://api.kojaxd.dpdns.org/downloader/ytmp3"
+API_KEY = "Koja"
 
 @app.route('/')
 def index():
@@ -21,7 +22,7 @@ def search():
     
     try:
         encoded_url = urllib.parse.quote(youtube_url, safe='')
-        api_url = f"{API_BASE_URL}?url={encoded_url}"
+        api_url = f"{API_BASE_URL}?apikey={API_KEY}&url={encoded_url}"
         
         response = requests.get(api_url, timeout=60)
         result = response.json()
