@@ -15,15 +15,15 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "MP3 Downloader"
+args = "STARTCOPE News"
 
 [[workflows.workflow]]
-name = "MP3 Downloader"
+name = "STARTCOPE News"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "python app.py"
+args = "python news_app.py"
 waitForPort = 5000
 
 [workflows.workflow.metadata]
@@ -32,3 +32,8 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[userenv]
+
+[userenv.shared]
+NEWSDATA_API_KEY = "pub_0318d0b2916048e0914e48838720b00c"
