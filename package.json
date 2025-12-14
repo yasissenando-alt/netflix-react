@@ -1,0 +1,14 @@
+{
+  "name": "startcope-real-news",
+  "version": "1.0.0",
+  "description": "STARTCOPE REAL NEWS - News website by Manuelson Yasis",
+  "main": "api/news.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'No build required'",
+    "start": "node api/news.js"
+  },
+  "author": "Manuelson Yasis",
+  "license": "MIT"
+}
