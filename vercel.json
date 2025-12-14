@@ -2,14 +2,22 @@
   "version": 2,
   "builds": [
     {
-      "src": "news_app.py",
-      "use": "@vercel/python"
+      "src": "api/news.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
     {
+      "src": "/api/news",
+      "dest": "/api/news.js"
+    },
+    {
       "src": "/(.*)",
-      "dest": "news_app.py"
+      "dest": "/public/$1"
     }
   ]
 }

@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STARTCOPE REAL NEWS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #f5576c;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 50px 50px;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 40px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(245, 87, 108, 0.6);
+        }
+
+        .btn-secondary {
+            padding: 18px 40px;
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        .floating-cards {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .float-card {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-card:nth-child(1) { top: 15%; left: 5%; animation-delay: 0s; }
+        .float-card:nth-child(2) { top: 60%; right: 8%; animation-delay: 2s; }
+        .float-card:nth-child(3) { bottom: 20%; left: 10%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .section {
+            display: none;
+            padding-top: 70px;
+        }
+
+        .section.show {
+            display: block;
+        }
+
+        .news-section {
+            background: linear-gradient(180deg, #24243e 0%, #1a1a2e 100%);
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .search-box {
+            display: inline-flex;
+            gap: 15px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box input {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            width: 350px;
+            font-family: 'Inter', sans-serif;
+            background: white;
+        }
+
+        .search-box input:focus {
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.05);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: rgba(255,255,255,0.6);
+            font-size: 18px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border-color: rgba(245, 87, 108, 0.3);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-category {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .news-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .news-title a:hover {
+            color: #f5576c;
+        }
+
+        .news-description {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .news-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .like-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .like-btn:hover, .like-btn.liked {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+            border-color: transparent;
+        }
+
+        .like-btn.liked i {
+            animation: heartBeat 0.5s ease;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .share-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .share-btn:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .news-source {
+            font-weight: 600;
+            color: #f5576c;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.1);
+            border-top-color: #f5576c;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        .loading p {
+            color: rgba(255,255,255,0.6);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .no-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #302b63 0%, #24243e 100%);
+            color: rgba(255,255,255,0.3);
+            font-size: 50px;
+        }
+
+        .error-msg {
+            text-align: center;
+            padding: 40px;
+            color: #f5576c;
+            font-size: 18px;
+        }
+
+        .ticker {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 12px 0;
+            overflow: hidden;
+        }
+
+        .ticker-content {
+            display: flex;
+            animation: scroll 25s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            padding: 0 50px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .about-section {
+            background: linear-gradient(180deg, #24243e 0%, #1a1a2e 100%);
+            padding: 100px 20px;
+            min-height: 100vh;
+        }
+
+        .about-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .owner-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 60px;
+            color: white;
+            box-shadow: 0 10px 40px rgba(245, 87, 108, 0.4);
+        }
+
+        .owner-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .owner-title {
+            font-size: 18px;
+            color: #f5576c;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .owner-location {
+            font-size: 16px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .owner-bio {
+            font-size: 16px;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            transform: translateY(-3px);
+        }
+
+        .footer {
+            background: #0f0c29;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .footer .logo {
+            margin-bottom: 15px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 14px;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-box {
+                flex-direction: column;
+                border-radius: 20px;
+            }
+
+            .search-box input {
+                width: 100%;
+                border-radius: 15px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .float-card {
+                display: none;
+            }
+
+            .about-card {
+                padding: 30px;
+            }
+
+            .owner-name {
+                font-size: 28px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">STARTCOPE <span>REAL NEWS</span></div>
+            <nav class="nav-links">
+                <a onclick="showHero()">Home</a>
+                <a onclick="showNews()">News</a>
+                <a onclick="showAbout()">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="heroSection">
+        <div class="floating-cards">
+            <div class="float-card">
+                <i class="fas fa-newspaper" style="color: rgba(255,255,255,0.5); font-size: 30px;"></i>
+            </div>
+            <div class="float-card">
+                <i class="fas fa-globe" style="color: rgba(255,255,255,0.5); font-size: 30px;"></i>
+            </div>
+            <div class="float-card">
+                <i class="fas fa-bolt" style="color: rgba(255,255,255,0.5); font-size: 30px;"></i>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-star"></i> #1 Trusted News Source</div>
+            <h1>Stay Informed with <span>REAL NEWS</span></h1>
+            <p>Get the latest breaking news, trending stories, and in-depth coverage from around the world. Your trusted source for accurate and timely information.</p>
+            <div class="hero-buttons">
+                <a class="btn-primary" onclick="showNews()">
+                    <i class="fas fa-rocket"></i> GET STARTED
+                </a>
+                <a class="btn-secondary" onclick="showAbout()">
+                    <i class="fas fa-user"></i> About Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section news-section" id="newsSection">
+        <div class="ticker">
+            <div class="ticker-content">
+                <span class="ticker-item"><i class="fas fa-bolt"></i> BREAKING: Stay updated with real-time news</span>
+                <span class="ticker-item"><i class="fas fa-globe"></i> STARTCOPE REAL NEWS - Your trusted source</span>
+                <span class="ticker-item"><i class="fas fa-fire"></i> Hot stories from around the world</span>
+                <span class="ticker-item"><i class="fas fa-bolt"></i> BREAKING: Stay updated with real-time news</span>
+                <span class="ticker-item"><i class="fas fa-globe"></i> STARTCOPE REAL NEWS - Your trusted source</span>
+                <span class="ticker-item"><i class="fas fa-fire"></i> Hot stories from around the world</span>
+            </div>
+        </div>
+
+        <div class="container" style="padding-top: 50px;">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-fire"></i> Latest <span>News</span></h2>
+                <p class="section-subtitle">Discover what's happening around the world right now</p>
+            </div>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search any topic...">
+                    <button onclick="searchNews()"><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+            
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Loading latest news...</p>
+            </div>
+
+            <div id="errorMsg" class="error-msg" style="display: none;"></div>
+
+            <div class="news-grid" id="newsGrid"></div>
+        </div>
+    </section>
+
+    <section class="section about-section" id="aboutSection">
+        <div class="about-container">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-info-circle"></i> About <span>STARTCOPE</span></h2>
+                <p class="section-subtitle">Meet the visionary behind STARTCOPE REAL NEWS</p>
+            </div>
+
+            <div class="about-card">
+                <div class="owner-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h2 class="owner-name">Manuelson Yasis</h2>
+                <p class="owner-title">Founder & Owner of STARTCOPE</p>
+                <p class="owner-location">
+                    <i class="fas fa-map-marker-alt"></i> Naga City, Camarines Sur, Philippines
+                </p>
+                <p class="owner-bio">
+                    Manuelson Yasis is the visionary founder and owner of STARTCOPE REAL NEWS, a platform dedicated to delivering accurate, timely, and trustworthy news to readers worldwide. Based in the beautiful city of Naga in Camarines Sur, Philippines, Manuelson created STARTCOPE with a mission to provide quality journalism and keep communities informed with real news that matters.
+                </p>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-newspaper"></i></div>
+                        <h3 class="feature-title">Real-Time News</h3>
+                        <p class="feature-desc">Get the latest breaking news as it happens</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                        <h3 class="feature-title">Verified Sources</h3>
+                        <p class="feature-desc">All news from trusted and verified sources</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-globe-asia"></i></div>
+                        <h3 class="feature-title">Global Coverage</h3>
+                        <p class="feature-desc">News from around the world at your fingertips</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h3 class="feature-title">Mobile Friendly</h3>
+                        <p class="feature-desc">Access news anytime, anywhere on any device</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="logo">STARTCOPE <span>REAL NEWS</span></div>
+        <p>&copy; 2024 STARTCOPE REAL NEWS by Manuelson Yasis. All rights reserved.</p>
+        <p style="margin-top: 10px;">Naga City, Camarines Sur, Philippines</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        function showHero() {
+            document.getElementById('heroSection').style.display = 'flex';
+            document.getElementById('newsSection').classList.remove('show');
+            document.getElementById('aboutSection').classList.remove('show');
+        }
+
+        function showNews() {
+            document.getElementById('heroSection').style.display = 'none';
+            document.getElementById('newsSection').classList.add('show');
+            document.getElementById('aboutSection').classList.remove('show');
+            if (document.getElementById('newsGrid').innerHTML === '') {
+                searchNews();
+            }
+        }
+
+        function showAbout() {
+            document.getElementById('heroSection').style.display = 'none';
+            document.getElementById('newsSection').classList.remove('show');
+            document.getElementById('aboutSection').classList.add('show');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function toggleLike(btn) {
+            btn.classList.toggle('liked');
+            const icon = btn.querySelector('i');
+            if (btn.classList.contains('liked')) {
+                icon.className = 'fas fa-heart';
+                showToast('Added to favorites!');
+            } else {
+                icon.className = 'far fa-heart';
+            }
+        }
+
+        function shareNews(title, url) {
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    url: url
+                });
+            } else {
+                navigator.clipboard.writeText(url).then(() => {
+                    showToast('Link copied to clipboard!');
+                });
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchNews();
+            }
+        });
+
+        async function searchNews() {
+            const query = document.getElementById('searchInput').value.trim() || 'Philippines';
+            const loading = document.getElementById('loading');
+            const newsGrid = document.getElementById('newsGrid');
+            const errorMsg = document.getElementById('errorMsg');
+
+            loading.style.display = 'block';
+            newsGrid.innerHTML = '';
+            errorMsg.style.display = 'none';
+
+            try {
+                const response = await fetch(`/api/news?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+
+                loading.style.display = 'none';
+
+                if (data.status === 'success' && data.results && data.results.length > 0) {
+                    displayNews(data.results);
+                } else if (data.status === 'error') {
+                    showError(data.message || 'Failed to fetch news');
+                } else {
+                    showError('No news found for this search');
+                }
+            } catch (error) {
+                loading.style.display = 'none';
+                showError('Failed to load news. Please try again.');
+            }
+        }
+
+        function displayNews(articles) {
+            const newsGrid = document.getElementById('newsGrid');
+            
+            articles.forEach((article, index) => {
+                const card = document.createElement('div');
+                card.className = 'news-card';
+                
+                const imageHtml = article.image_url 
+                    ? `<img src="${article.image_url}" alt="${article.title}" class="news-image" onerror="this.outerHTML='<div class=\\'news-image no-image\\'><i class=\\'fas fa-newspaper\\'></i></div>'">`
+                    : `<div class="news-image no-image"><i class="fas fa-newspaper"></i></div>`;
+
+                const category = article.category && article.category[0] ? article.category[0] : 'News';
+                const description = article.description ? article.description.substring(0, 150) + '...' : 'No description available';
+                const pubDate = article.pubDate ? new Date(article.pubDate).toLocaleDateString() : 'Unknown date';
+                const articleUrl = article.link || '#';
+                const articleTitle = article.title || 'Untitled';
+
+                card.innerHTML = `
+                    ${imageHtml}
+                    <div class="news-content">
+                        <span class="news-category">${category}</span>
+                        <h3 class="news-title">
+                            <a href="${articleUrl}" target="_blank">${articleTitle}</a>
+                        </h3>
+                        <p class="news-description">${description}</p>
+                        <div class="news-actions">
+                            <button class="action-btn like-btn" onclick="toggleLike(this)">
+                                <i class="far fa-heart"></i> Like
+                            </button>
+                            <button class="action-btn share-btn" onclick="shareNews('${articleTitle.replace(/'/g, "\\'")}', '${articleUrl}')">
+                                <i class="fas fa-share-alt"></i> Share
+                            </button>
+                        </div>
+                        <div class="news-meta">
+                            <span class="news-source"><i class="fas fa-building"></i> ${article.source_id || 'Unknown'}</span>
+                            <span><i class="fas fa-calendar"></i> ${pubDate}</span>
+                        </div>
+                    </div>
+                `;
+
+                newsGrid.appendChild(card);
+            });
+        }
+
+        function showError(message) {
+            const errorMsg = document.getElementById('errorMsg');
+            errorMsg.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+            errorMsg.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
