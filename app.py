@@ -1,0 +1,36 @@
+from flask import Flask, render_template, request, jsonify
+import requests
+import urllib.parse
+
+app = Flask(__name__)
+app.secret_key = 'mp3-downloader-secret'
+
+API_BASE_URL = "https://norch-project.gleeze.com/api/ytmp3"
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+@app.route('/api/search', methods=['POST'])
+def search():
+    data = request.get_json()
+    youtube_url = data.get('url', '')
+    
+    if not youtube_url:
+        return jsonify({'success': False, 'error': 'Please provide a YouTube URL'})
+    
+    try:
+        encoded_url = urllib.parse.quote(youtube_url, safe='')
+        api_url = f"{API_BASE_URL}?url={encoded_url}"
+        
+        response = requests.get(api_url, timeout=60)
+        result = response.json()
+        
+        return jsonify(result)
+    except requests.exceptions.Timeout:
+        return jsonify({'success': False, 'error': 'Request timed out. Please try again.'})
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)})
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000, debug=True)
